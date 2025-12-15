@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package auth;
+
+option go_package = "auth-service/pb";
+
+service AuthService {
+  rpc Introspect(TokenRequest) returns (TokenResponse);
+}
+
+message TokenRequest {
+  string token = 1;
+}
+
+message TokenResponse {
+  bool active = 1;
+  uint64 user_id = 2;
+  string username = 3;
+}
